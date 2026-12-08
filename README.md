@@ -33,7 +33,7 @@ rm -rf /tmp/agent-harness
 4. If the project already has equivalent documents (e.g. `docs/architecture.md`, an issue tracker), point to them in `project-map.md` instead of duplicating; AGENTS.md tells the agent to prefer existing equivalents.
 
 ## Optional: reviewer subagents
-The `Independent review` section in `AGENTS.md` and `.pi/agents/reviewer*.md` are optional (`install.sh --no-review` leaves them out). To use them:
+The `Independent review` section in `AGENTS.md` and `.pi/agents/reviewer*.md` are optional (`install.sh --no-review` leaves them out of newly copied files; it never removes reviewer files or review sections that already exist in the project). To use them:
 - Install the pi subagent extension once per machine: copy `examples/extensions/subagent/` from the installed pi package to `~/.pi/agent/extensions/subagent/` (re-copy after pi updates if the example changes).
 - Make sure the reviewer models are available (`/login` for the provider). Defaults: `reviewer` = `openai/gpt-6-luna`, `reviewer-deep` = `openai/gpt-6.2-sol:high`; change the `model:` line in each file for another provider. Both files share the same prompt, so edit both when changing it.
 - Fill **Review-relevant paths** in the project-specific section of `AGENTS.md`.
